@@ -1,0 +1,6 @@
+# Qwen3-TTS MLX for Mac M4
+# Install with: pip install -r requirements.txt
+
+mlx-audio>=0.6.0
+mlx>=0.15.0
+numpy>=1.24.0

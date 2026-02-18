@@ -1,0 +1,171 @@
+================================================================================
+                    QWEN3-TTS MLX FOR M4 MAC - START HERE
+================================================================================
+
+📋 WHAT YOU NEED
+  • M4 Mac Air with 32GB RAM (you have this ✓)
+  • Python 3.10+ (check with: python3 --version)
+  • 2-5 GB disk space for models
+
+📂 HOW TO USE THIS FOLDER
+  1. Copy this entire folder to your M4 Mac
+  2. Open Terminal and cd into this folder
+  3. Follow steps below
+
+================================================================================
+                              SETUP (One Time)
+================================================================================
+
+STEP 1: Check Prerequisites (30 seconds)
+  $ bash check-host.sh
+
+  Expected: Passes all checks ✓
+
+STEP 2: Setup Environment (5-10 minutes)
+  $ bash setup.sh
+
+  Creates:
+  • Python virtual environment (.venv/)
+  • Installs mlx-audio and dependencies
+  • Creates folders: models/, voices/, outputs/
+
+STEP 3: Download Models to ~/models/tts/ (5-20 minutes)
+  $ source .venv/bin/activate
+  $ python3 download-model.py --download-all
+
+  Downloads (~1.2 GB):
+  • Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit (9 voices)
+  • Qwen3-TTS-12Hz-0.6B-Base-8bit (voice cloning)
+
+  Models go to: ~/models/tts/
+
+STEP 4: Test It (10-30 seconds on first run)
+  $ python3 test-tts-local.py
+
+  Expected: Creates outputs/test_local_output.wav ✓
+
+================================================================================
+                           NOW YOU CAN USE IT!
+================================================================================
+
+OPTION A: Use 9 Built-in Voices
+  $ source .venv/bin/activate
+  $ python3 -m mlx_audio.tts.generate \
+      --model ~/models/tts/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit \
+      --text "Hello world!" \
+      --speaker Ryan
+
+  Speakers: Vivian, Serena, Uncle_Fu, Dylan, Eric, Ryan, Aiden, Ono_Anna, Sohee
+
+OPTION B: Clone Your Voice
+  $ source .venv/bin/activate
+  $ python3 voice-clone-local.py voices/sample.wav "My transcript" "New text"
+
+  Requirements:
+  • voices/sample.wav — 3-10 seconds of clear speech
+  • "My transcript" — Exact words spoken
+  • "New text" — What you want it to say
+
+OPTION C: Design Custom Voices (needs 16GB+ RAM)
+  $ source .venv/bin/activate
+  $ python3 voice-design-local.py "Hello" "Cheerful young female voice"
+
+OPTION D: REST API Server
+  $ source .venv/bin/activate
+  $ python3 api-server.py
+
+  Then in another terminal:
+  $ curl -X POST http://localhost:8000/v1/audio/speech \
+      -H "Content-Type: application/json" \
+      -d '{
+        "model": "mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit",
+        "input": "Hello from the API!",
+        "voice": "Ryan"
+      }' --output speech.wav
+
+================================================================================
+                           KEY POINTS
+================================================================================
+
+✓ NO HuggingFace CLI needed (uses download-model.py)
+✓ COMPLETELY OFFLINE after download (no internet required after step 3)
+✓ MODELS in ~/models/tts/ (visible in Finder, organized, reusable)
+✓ EFFICIENT (2-3 GB RAM, 40-50°C on fanless Mac)
+✓ FAST (5-10 seconds per generation after first run)
+
+================================================================================
+                         COMMON MISTAKES
+================================================================================
+
+❌ "ModuleNotFoundError: mlx_audio"
+   → You need to: source .venv/bin/activate
+
+❌ "Model directory not found"
+   → Make sure you ran: python3 download-model.py --download-all
+   → Check: ls ~/models/tts/
+
+❌ "Insufficient memory"
+   → Close other apps
+   → Or use 0.6B model instead of 1.7B
+
+❌ "Permission denied" on scripts
+   → Run: chmod +x *.sh *.py
+
+================================================================================
+                        DOCUMENTATION
+================================================================================
+
+📖 For comprehensive setup:       Read SETUP-GUIDE.md
+📖 For quick reference:           Read QUICKSTART-LOCAL.md
+📖 For detailed info:             Read README.md
+📖 For file descriptions:         Read INDEX.md
+📖 For Qwen3-TTS background:      Read ../koder/research/tts.md
+
+================================================================================
+                        FILE DESCRIPTIONS
+================================================================================
+
+SCRIPTS (Run these):
+  check-host.sh           ← Verify Mac prerequisites
+  setup.sh                ← Create venv and install
+  download-model.py       ← Download models to ~/models/tts/
+  test-tts-local.py       ← Test with local models
+  voice-clone-local.py    ← Clone your voice
+  voice-design-local.py   ← Design custom voices
+  api-server.py           ← REST API server
+
+DOCUMENTATION (Read these):
+  INDEX.md                ← Complete file guide
+  SETUP-GUIDE.md          ← Step-by-step setup
+  QUICKSTART-LOCAL.md     ← Fast path after setup
+  README.md               ← Comprehensive reference
+  START-HERE.txt          ← This file
+
+================================================================================
+                        YOUR WORKFLOW
+================================================================================
+
+Session 1 (Setup - do once):
+  1. bash check-host.sh
+  2. bash setup.sh
+  3. source .venv/bin/activate
+  4. python3 download-model.py --download-all
+  5. python3 test-tts-local.py
+
+Every Session After (Use it):
+  1. cd /path/to/host-setup
+  2. source .venv/bin/activate
+  3. python3 voice-clone-local.py ... (or your chosen script)
+
+================================================================================
+                      YOU'RE ALL SET! 🎙️
+================================================================================
+
+Next: Read SETUP-GUIDE.md for detailed instructions, then follow the steps.
+
+Questions? Check the Troubleshooting sections in:
+  • SETUP-GUIDE.md
+  • QUICKSTART-LOCAL.md
+  • README.md
+
+Enjoy state-of-the-art local TTS on your M4 Mac!
